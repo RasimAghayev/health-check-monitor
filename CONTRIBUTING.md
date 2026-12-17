@@ -42,18 +42,18 @@ Feature requests are welcome! Create an issue using the **Feature Request** temp
 
 ### Branch Naming
 
-All feature/fix branches must follow the pattern:
+All branches into `test` must follow the pattern (enforced by the `branch-flow-guard` check):
 
 ```
-phase-<n>/<topic>
+<type>/<issue>-<slug>
 ```
 
 Examples:
-- `phase-15/community-standards`
-- `phase-6/upgrade-php-8.3`
-- `phase-8/add-user-authentication`
+- `feat/21-http-probe-timeout`
+- `fix/22-retry-backoff`
+- `docs/23-readme-usage`
 
-Branches are cut from `test` (the integration branch).
+`<type>` is one of `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `style`, `security`, `sync`. Branches are cut from `test` (the integration branch).
 
 ### Commit Convention
 
@@ -120,7 +120,7 @@ cd health-check-monitor
 # 2. Create feature branch from 'test'
 git fetch origin
 git checkout test
-git checkout -b phase-<n>/<topic>
+git checkout -b <type>/<issue>-<slug>
 
 # 3. Start development environment
 make up
@@ -136,7 +136,7 @@ git add .
 git commit -m "feat(scope): description"
 
 # 7. Push and open PR to 'test'
-git push origin phase-<n>/<topic>
+git push origin <type>/<issue>-<slug>
 # Open PR via GitHub UI or: gh pr create --base test
 ```
 
